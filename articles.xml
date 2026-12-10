@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<articles>
+  <article id="first-post">
+    <title>My First Article</title>
+    <date>2026-12-09</date>
+    <summary>A short blurb shown on the homepage.</summary>
+    <content><![CDATA[
+      <p>Full article body goes here. You can use normal HTML.</p>
+      <p>Second paragraph.</p>
+    ]]></content>
+  </article>
+
+  <article id="second-post">
+    <title>Another Article</title>
+    <date>2026-12-01</date>
+    <summary>Another blurb.</summary>
+    <content><![CDATA[
+      <p>More content.</p>
+    ]]></content>
+  </article>
+</articles>
