@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+</head>
+<body>
+  <div id="articles">Loading...</div>
+
+  <script src="articles.js"></script>
+  <script>
+    (async () => {
+      const container = document.getElementById('articles');
+      try {
+        const articles = await loadArticles();
+        container.textContent = '';
+
+        for (const a of articles) {
+          const item = document.createElement('div');
+
+          const link = document.createElement('a');
+          link.href = 'article.html?id=' + encodeURIComponent(a.id);
+          link.textContent = a.title;
+
+          const date = document.createElement('span');
+          date.textContent = ' ' + a.date;
+
+          const summary = document.createElement('p');
+          summary.textContent = a.summary;
+
+          item.append(link, date, summary);
+          container.append(item);
+        }
+      } catch (err) {
+        container.textContent = err.message;
+      }
+    })();
+  </script>
+</body>
+</html>
